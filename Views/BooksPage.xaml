@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Assignment_11._1.Views.BooksPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Books Inventory">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Label Text="Add / Edit Book" FontAttributes="Bold" FontSize="20"/>
+
+            <Entry x:Name="IsbnEntry"   Placeholder="ISBN (primary key)"/>
+            <Entry x:Name="NameEntry"   Placeholder="Name"/>
+            <Entry x:Name="AuthorEntry" Placeholder="Author"/>
+            <Editor x:Name="DescEditor" Placeholder="Description" AutoSize="TextChanges"/>
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Save"    Clicked="OnSaveClicked"/>
+                <Button Text="Delete"  Clicked="OnDeleteClicked"/>
+                <Button Text="Clear"   Clicked="OnClearClicked"/>
+            </HorizontalStackLayout>
+
+            <BoxView HeightRequest="1" BackgroundColor="LightGray"/>
+
+            <Label Text="All Books" FontAttributes="Bold" FontSize="20"/>
+
+            <CollectionView x:Name="BooksList"
+                            SelectionMode="Single"
+                            SelectionChanged="OnSelected">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Padding="8">
+                            <Label Text="{Binding Name}"      FontAttributes="Bold"/>
+                            <Label Text="{Binding Author}"    FontSize="12"/>
+                            <Label Text="{Binding ISBN}"      FontSize="12" TextColor="Gray"/>
+                            <Label Text="{Binding Description}" FontSize="12" LineBreakMode="WordWrap"/>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Refresh" Clicked="OnRefreshClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
